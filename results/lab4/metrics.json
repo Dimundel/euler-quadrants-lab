@@ -1,0 +1,2581 @@
+{
+  "split": {
+    "train_per_family": 20,
+    "validation_per_family": 6,
+    "test_per_family": 10,
+    "n_laws": 44,
+    "n_topics": 11,
+    "rows": 128,
+    "support_rows": 96
+  },
+  "catalog": {
+    "hydro": {
+      "topic": 1,
+      "author": "Иван Папай",
+      "title": "Навье–Стокс, 2D",
+      "formula": "∂ₜu = −(u·∇)u − ∇p/ρ + νΔu + g, div u=0",
+      "source": "https://github.com/papayiv/NavieStocks_project/blob/66eb7bc73cd802a3249c058ad69fc59a95fbd807/navier_stokes_tree.py",
+      "notes": "Обе компоненты уравнения Ивана с объёмной силой g=g*. Плоские вихри с равномерным переносом точно удовлетворяют ∇·u=0.",
+      "terms": [
+        "(u·∇)uᵢ",
+        "∂ᵢp",
+        "Δuᵢ",
+        "uᵢ",
+        "∂ⱼp (j≠i)",
+        "gᵢ*"
+      ]
+    },
+    "aero": {
+      "topic": 2,
+      "author": "Алтай Эйнуллаев",
+      "title": "Навье–Стокс, 3D",
+      "formula": "∂ₜu = −(u·∇)u − ∇p/ρ + νΔu, div u=0",
+      "source": "https://github.com/Chessmatus/navie-stocks-aero/blob/378f53ba643946c77a8ec62c28f0ce7b8c3bc0fe/README.md",
+      "notes": "Три компоненты баланса в следе ветротурбины. Синтетические 3D-вихри в безразмерных единицах. Опорный сигнал силы g* регистрируется при отключённом воздействии; объёмная сила в уравнении равна нулю.",
+      "terms": [
+        "(u·∇)uᵢ",
+        "∂ᵢp",
+        "Δuᵢ",
+        "uᵢ",
+        "∂ⱼp (j≠i)",
+        "gᵢ*"
+      ]
+    },
+    "tag_d": {
+      "topic": 3,
+      "author": "Вадим (KasiukVadim)",
+      "title": "Максвелл · индукция D",
+      "formula": "Dₜ = rot H",
+      "source": "https://github.com/KasiukVadim/iad_fall_2026/blob/397cf7c6f67bd3d1f057b16c5487684f5bf31617/src/emlab/maxwell.py",
+      "notes": "Компонента x; D,H соленоидальны, ε(r) — гладкое включение из исходника.",
+      "terms": [
+        "∂ᵧH_z",
+        "∂zH_y",
+        "∂ᵧH_x",
+        "D_x",
+        "H_x"
+      ]
+    },
+    "tag_h": {
+      "topic": 3,
+      "author": "Вадим (KasiukVadim)",
+      "title": "Максвелл · поле H",
+      "formula": "Hₜ = −rot(D/ε)",
+      "source": "https://github.com/KasiukVadim/iad_fall_2026/blob/397cf7c6f67bd3d1f057b16c5487684f5bf31617/src/emlab/maxwell.py",
+      "notes": "Компонента x; производные D/ε включают градиент диэлектрической проницаемости.",
+      "terms": [
+        "∂ᵧE_z",
+        "∂zE_y",
+        "∂ᵧE_x",
+        "D_x",
+        "H_x"
+      ]
+    },
+    "tag_reader": {
+      "topic": 3,
+      "author": "Вадим (KasiukVadim)",
+      "title": "Считыватель · ток",
+      "formula": "L Ī′ = (Vвх−R₁I₁−U₁, −R₂I₂−U₂), y=I₁′",
+      "source": "https://github.com/KasiukVadim/iad_fall_2026/blob/397cf7c6f67bd3d1f057b16c5487684f5bf31617/src/emlab/coupling.py",
+      "notes": "Первая строка решения связанной системы с взаимной индуктивностью M, ток в A/мкс.",
+      "terms": [
+        "Vвх",
+        "U₁",
+        "U₂",
+        "I₁",
+        "I₂",
+        "I₁I₂",
+        "Vвх²"
+      ]
+    },
+    "tag_current": {
+      "topic": 3,
+      "author": "Вадим (KasiukVadim)",
+      "title": "Метка · ток",
+      "formula": "L Ī′ = (Vвх−R₁I₁−U₁, −R₂I₂−U₂), y=I₂′",
+      "source": "https://github.com/KasiukVadim/iad_fall_2026/blob/397cf7c6f67bd3d1f057b16c5487684f5bf31617/src/emlab/coupling.py",
+      "notes": "Вторая строка той же системы. Положительные L₁L₂−M² обеспечивают обратимость.",
+      "terms": [
+        "Vвх",
+        "U₁",
+        "U₂",
+        "I₁",
+        "I₂",
+        "I₁I₂",
+        "Vвх²"
+      ]
+    },
+    "tag_capacitor": {
+      "topic": 3,
+      "author": "Вадим (KasiukVadim)",
+      "title": "Контуры · напряжение",
+      "formula": "Uᵢ′ = Iᵢ/Cᵢ",
+      "source": "https://github.com/KasiukVadim/iad_fall_2026/blob/397cf7c6f67bd3d1f057b16c5487684f5bf31617/src/emlab/coupling.py",
+      "notes": "Оба конденсатора описываются одним законом, скорость в В/мкс.",
+      "terms": [
+        "Iᵢ",
+        "Uᵢ",
+        "внешний ток",
+        "IᵢUᵢ"
+      ]
+    },
+    "sphere_mie": {
+      "topic": 3,
+      "author": "Вадим (KasiukVadim)",
+      "title": "Сфера · Ми",
+      "formula": "Q = (2/x²) Σₙ(2n+1)(|aₙ|²+|bₙ|²)",
+      "source": "https://github.com/KasiukVadim/iad_fall_2026/blob/397cf7c6f67bd3d1f057b16c5487684f5bf31617/src/emlab/scattering.py",
+      "notes": "Две ветви — электрические и магнитные мультиполи однородной сферы.",
+      "terms": [
+        "Q электр.",
+        "Q магнит.",
+        "Q Рэлея",
+        "x²",
+        "m−1"
+      ]
+    },
+    "sphere_rayleigh": {
+      "topic": 3,
+      "author": "Вадим (KasiukVadim)",
+      "title": "Сфера · Рэлей",
+      "formula": "Q = (8/3)x⁴|(m²−1)/(m²+2)|²",
+      "source": "https://github.com/KasiukVadim/iad_fall_2026/blob/397cf7c6f67bd3d1f057b16c5487684f5bf31617/src/emlab/scattering.py",
+      "notes": "Малый размерный параметр; дипольная формула близка к полной модели Ми.",
+      "terms": [
+        "Q электр.",
+        "Q магнит.",
+        "Q Рэлея",
+        "x²",
+        "m−1"
+      ]
+    },
+    "maxwell_e": {
+      "topic": 4,
+      "author": "Глеб Карпеев",
+      "title": "Максвелл, электрическое поле",
+      "formula": "∂ₜe = (c/εᵣ) rot h",
+      "source": "https://github.com/gkarpeev/maxwell/blob/b88901cc688be82a7de1716ef428026a33e4c7db/README.md",
+      "notes": "Три компоненты уравнения Ампера–Максвелла в среде без потерь вне источников. Время в единицах L/c. εᵣ выбирается в диапазоне автора 6–14.",
+      "terms": [
+        "(rot h)ᵢ",
+        "(rot e)ᵢ",
+        "eᵢ",
+        "hᵢ",
+        "Δeᵢ",
+        "Δhᵢ"
+      ]
+    },
+    "maxwell_h": {
+      "topic": 4,
+      "author": "Глеб Карпеев",
+      "title": "Максвелл, магнитное поле",
+      "formula": "∂ₜh = −c rot e",
+      "source": "https://github.com/gkarpeev/maxwell/blob/b88901cc688be82a7de1716ef428026a33e4c7db/README.md",
+      "notes": "Три компоненты уравнения Фарадея в той же нормировке. На вход подаются поперечные поля; утечка, демпфирование и диффузия отсутствуют.",
+      "terms": [
+        "(rot h)ᵢ",
+        "(rot e)ᵢ",
+        "eᵢ",
+        "hᵢ",
+        "Δeᵢ",
+        "Δhᵢ"
+      ]
+    },
+    "spring": {
+      "topic": 5,
+      "author": "Илья Степанов",
+      "title": "Пружина с демпфером",
+      "formula": "q̈=−ω²q−2ζωq̇",
+      "source": "https://github.com/VseMeshkov/func-dataanalysys_interventions_lab2/blob/eb3f8662da6c41dc1d99d3631adb71d03baae830/oscillators.py",
+      "notes": "Измеряется ускорение груза вдоль одной оси. Модуль ЛР1 сохранён у В. Мешкова вместе с его ЛР2.",
+      "terms": [
+        "q",
+        "sin(q)",
+        "v",
+        "v|v|",
+        "q³"
+      ]
+    },
+    "spring_free": {
+      "topic": 5,
+      "author": "Илья Степанов",
+      "title": "Пружина без трения",
+      "formula": "q̈=−ω²q",
+      "source": "https://github.com/VseMeshkov/func-dataanalysys_interventions_lab2/blob/eb3f8662da6c41dc1d99d3631adb71d03baae830/oscillators.py",
+      "notes": "В rhs_spring положено ζ=0. Модуль ЛР1 сохранён у В. Мешкова вместе с его ЛР2.",
+      "terms": [
+        "q",
+        "sin(q)",
+        "v",
+        "v|v|",
+        "q³"
+      ]
+    },
+    "pendulum": {
+      "topic": 5,
+      "author": "Илья Степанов",
+      "title": "Плоский маятник",
+      "formula": "θ̈=−ω₀² sin θ−γθ̇",
+      "source": "https://github.com/VseMeshkov/func-dataanalysys_interventions_lab2/blob/eb3f8662da6c41dc1d99d3631adb71d03baae830/oscillators.py",
+      "notes": "Угол в радианах. При малых углах sin θ заменяется θ, и структура совпадает с затухающей пружиной. Модуль ЛР1 сохранён у В. Мешкова вместе с его ЛР2.",
+      "terms": [
+        "q",
+        "sin(q)",
+        "v",
+        "v|v|",
+        "q³"
+      ]
+    },
+    "spherical_pendulum": {
+      "topic": 5,
+      "author": "Илья Степанов",
+      "title": "Сферический маятник",
+      "formula": "r̈=g−r(g·r+|v|²)/L²−γv",
+      "source": "https://github.com/VseMeshkov/func-dataanalysys_interventions_lab2/blob/eb3f8662da6c41dc1d99d3631adb71d03baae830/oscillators.py",
+      "notes": "В каждом состоянии |r|=L, r·v=0; строка задаёт одну из трёх декартовых компонент. Модуль ЛР1 сохранён у В. Мешкова вместе с его ЛР2.",
+      "terms": [
+        "1ⱼ₌z",
+        "rⱼr_z/L²",
+        "rⱼ|v|²/L²",
+        "vⱼ",
+        "rⱼ",
+        "vⱼ|vⱼ|"
+      ]
+    },
+    "elastic_pendulum": {
+      "topic": 5,
+      "author": "Илья Степанов",
+      "title": "Упругий маятник",
+      "formula": "r̈=−ω²(|r|−l₀)r/|r|−g e_z−γv",
+      "source": "https://github.com/VseMeshkov/func-dataanalysys_interventions_lab2/blob/eb3f8662da6c41dc1d99d3631adb71d03baae830/oscillators.py",
+      "notes": "Строка задаёт одну случайно выбранную декартову компоненту. Модуль ЛР1 сохранён у В. Мешкова вместе с его ЛР2.",
+      "terms": [
+        "rⱼ",
+        "rⱼ/|r|",
+        "vⱼ",
+        "1ⱼ₌z",
+        "1ⱼ≠z rⱼ",
+        "vⱼ|vⱼ|"
+      ]
+    },
+    "linear_elastic_pendulum": {
+      "topic": 5,
+      "author": "Илья Степанов",
+      "title": "Упругий маятник, линеаризация",
+      "formula": "ẍ,ÿ: −(g/l)rⱼ−γvⱼ; z̈=−ω²(z+l)−γv_z",
+      "source": "https://github.com/VseMeshkov/func-dataanalysys_interventions_lab2/blob/eb3f8662da6c41dc1d99d3631adb71d03baae830/oscillators.py",
+      "notes": "l=l₀+g/ω². Одинаковый словарь в полной и линеаризованной системах. Модуль ЛР1 сохранён у В. Мешкова вместе с его ЛР2.",
+      "terms": [
+        "rⱼ",
+        "rⱼ/|r|",
+        "vⱼ",
+        "1ⱼ₌z",
+        "1ⱼ≠z rⱼ",
+        "vⱼ|vⱼ|"
+      ]
+    },
+    "wilberforce": {
+      "topic": 5,
+      "author": "Илья Степанов",
+      "title": "Связанный маятник Уилберфорса",
+      "formula": "z̈=−(kz+εθ/2)/m−γż; θ̈=−(δθ+εz/2)/I−γθ̇",
+      "source": "https://github.com/VseMeshkov/func-dataanalysys_interventions_lab2/blob/eb3f8662da6c41dc1d99d3631adb71d03baae830/oscillators.py",
+      "notes": "В строке измеряется вертикальное или угловое ускорение, индекс j задаёт выход. Модуль ЛР1 сохранён у В. Мешкова вместе с его ЛР2.",
+      "terms": [
+        "1_z z",
+        "1_θ θ",
+        "1_z θ",
+        "1_θ z",
+        "vⱼ",
+        "vⱼ|vⱼ|"
+      ]
+    },
+    "uncoupled_wilberforce": {
+      "topic": 5,
+      "author": "Илья Степанов",
+      "title": "Маятник Уилберфорса без связи",
+      "formula": "z̈=−kz/m−γż; θ̈=−δθ/I−γθ̇",
+      "source": "https://github.com/VseMeshkov/func-dataanalysys_interventions_lab2/blob/eb3f8662da6c41dc1d99d3631adb71d03baae830/oscillators.py",
+      "notes": "При ε=0 отсутствуют оба перекрёстных канала. Модуль ЛР1 сохранён у В. Мешкова вместе с его ЛР2.",
+      "terms": [
+        "1_z z",
+        "1_θ θ",
+        "1_z θ",
+        "1_θ z",
+        "vⱼ",
+        "vⱼ|vⱼ|"
+      ]
+    },
+    "rlc": {
+      "topic": 6,
+      "author": "Владислав Минашкин",
+      "title": "Последовательная RLC-цепь, обычные элементы",
+      "formula": "Z=R+iωL+1/(iωC)",
+      "source": "https://github.com/minashkinvladislav/RLC.lab/blob/662dc58f8c86b44a7101105006da92dee021d41c/README.md",
+      "notes": "Измеряется Re(I·Z) при |I|=1 и известной фазе. s=iω/1000. В обеих задачах словарь один; α=0.65, β=0.75 заданы заранее. Сеть выбирает тип элемента при этих допустимых порядках. Коэффициенты ветвей оцениваются по данным.",
+      "terms": [
+        "1",
+        "s",
+        "s⁻¹",
+        "s⁰·⁷⁵",
+        "s⁻⁰·⁶⁵"
+      ]
+    },
+    "fractional_rlc": {
+      "topic": 6,
+      "author": "Владислав Минашкин",
+      "title": "Последовательная RLC-цепь, дробные элементы",
+      "formula": "Z=R+L(iω)ᵝ+1/[Q(iω)ᵅ]",
+      "source": "https://github.com/minashkinvladislav/RLC.lab/blob/662dc58f8c86b44a7101105006da92dee021d41c/README.md",
+      "notes": "Измеряется Re(I·Z) при |I|=1 и известной фазе. s=iω/1000. В обеих задачах словарь один; α=0.65, β=0.75 заданы заранее. Сеть выбирает тип элемента при этих допустимых порядках. Коэффициенты ветвей оцениваются по данным.",
+      "terms": [
+        "1",
+        "s",
+        "s⁻¹",
+        "s⁰·⁷⁵",
+        "s⁻⁰·⁶⁵"
+      ]
+    },
+    "yeoh1": {
+      "topic": 7,
+      "author": "Мухаммадшариф Набиев",
+      "title": "Йео, N=1",
+      "formula": "W=C₁d",
+      "source": "https://github.com/mikhmed-nabiev/stress-tensors-and-elasticity-equations-lab/blob/88064a33fd26da829c76861bcb2c76626d10c082/src/hyperfit/models.py",
+      "notes": "Из уравнения Div P=0, P=∂W/∂F изучаем материальную зависимость W(F). d=I̅₁−3, J=det F, S(a)=Σ λ̅ᵢᵃ−3. Показатели Огдена 1.3 и 5 фиксированы для всех графов по справочным значениям автора. J=1 во всех пробах.",
+      "terms": [
+        "d",
+        "d²",
+        "d³",
+        "S(1.3)",
+        "S(5)",
+        "I̅₂−3"
+      ]
+    },
+    "yeoh2": {
+      "topic": 7,
+      "author": "Мухаммадшариф Набиев",
+      "title": "Йео, N=2",
+      "formula": "W=C₁d+C₂d²",
+      "source": "https://github.com/mikhmed-nabiev/stress-tensors-and-elasticity-equations-lab/blob/88064a33fd26da829c76861bcb2c76626d10c082/src/hyperfit/models.py",
+      "notes": "Из уравнения Div P=0, P=∂W/∂F изучаем материальную зависимость W(F). d=I̅₁−3, J=det F, S(a)=Σ λ̅ᵢᵃ−3. Показатели Огдена 1.3 и 5 фиксированы для всех графов по справочным значениям автора. J=1 во всех пробах.",
+      "terms": [
+        "d",
+        "d²",
+        "d³",
+        "S(1.3)",
+        "S(5)",
+        "I̅₂−3"
+      ]
+    },
+    "yeoh3": {
+      "topic": 7,
+      "author": "Мухаммадшариф Набиев",
+      "title": "Йео, N=3",
+      "formula": "W=C₁d+C₂d²+C₃d³",
+      "source": "https://github.com/mikhmed-nabiev/stress-tensors-and-elasticity-equations-lab/blob/88064a33fd26da829c76861bcb2c76626d10c082/src/hyperfit/models.py",
+      "notes": "Из уравнения Div P=0, P=∂W/∂F изучаем материальную зависимость W(F). d=I̅₁−3, J=det F, S(a)=Σ λ̅ᵢᵃ−3. Показатели Огдена 1.3 и 5 фиксированы для всех графов по справочным значениям автора. J=1 во всех пробах.",
+      "terms": [
+        "d",
+        "d²",
+        "d³",
+        "S(1.3)",
+        "S(5)",
+        "I̅₂−3"
+      ]
+    },
+    "yeoh1_volume": {
+      "topic": 7,
+      "author": "Мухаммадшариф Набиев",
+      "title": "Йео, N=1, объёмный член",
+      "formula": "W=C₁d+D₁(J−1)²",
+      "source": "https://github.com/mikhmed-nabiev/stress-tensors-and-elasticity-equations-lab/blob/88064a33fd26da829c76861bcb2c76626d10c082/src/hyperfit/models.py",
+      "notes": "Из уравнения Div P=0, P=∂W/∂F изучаем материальную зависимость W(F). d=I̅₁−3, J=det F, S(a)=Σ λ̅ᵢᵃ−3. Показатели Огдена 1.3 и 5 фиксированы для всех графов по справочным значениям автора. Объём изменяется.",
+      "terms": [
+        "d",
+        "d²",
+        "d³",
+        "S(1.3)",
+        "S(5)",
+        "I̅₂−3",
+        "(J−1)²"
+      ]
+    },
+    "yeoh2_volume": {
+      "topic": 7,
+      "author": "Мухаммадшариф Набиев",
+      "title": "Йео, N=2, объёмный член",
+      "formula": "W=C₁d+C₂d²+D₁(J−1)²",
+      "source": "https://github.com/mikhmed-nabiev/stress-tensors-and-elasticity-equations-lab/blob/88064a33fd26da829c76861bcb2c76626d10c082/src/hyperfit/models.py",
+      "notes": "Из уравнения Div P=0, P=∂W/∂F изучаем материальную зависимость W(F). d=I̅₁−3, J=det F, S(a)=Σ λ̅ᵢᵃ−3. Показатели Огдена 1.3 и 5 фиксированы для всех графов по справочным значениям автора. Объём изменяется.",
+      "terms": [
+        "d",
+        "d²",
+        "d³",
+        "S(1.3)",
+        "S(5)",
+        "I̅₂−3",
+        "(J−1)²"
+      ]
+    },
+    "yeoh3_volume": {
+      "topic": 7,
+      "author": "Мухаммадшариф Набиев",
+      "title": "Йео, N=3, объёмный член",
+      "formula": "W=C₁d+C₂d²+C₃d³+D₁(J−1)²",
+      "source": "https://github.com/mikhmed-nabiev/stress-tensors-and-elasticity-equations-lab/blob/88064a33fd26da829c76861bcb2c76626d10c082/src/hyperfit/models.py",
+      "notes": "Из уравнения Div P=0, P=∂W/∂F изучаем материальную зависимость W(F). d=I̅₁−3, J=det F, S(a)=Σ λ̅ᵢᵃ−3. Показатели Огдена 1.3 и 5 фиксированы для всех графов по справочным значениям автора. Объём изменяется.",
+      "terms": [
+        "d",
+        "d²",
+        "d³",
+        "S(1.3)",
+        "S(5)",
+        "I̅₂−3",
+        "(J−1)²"
+      ]
+    },
+    "ogden2": {
+      "topic": 7,
+      "author": "Мухаммадшариф Набиев",
+      "title": "Огден, M=2",
+      "formula": "W=(μ₁/α₁)S(α₁)+(μ₂/α₂)S(α₂)",
+      "source": "https://github.com/mikhmed-nabiev/stress-tensors-and-elasticity-equations-lab/blob/88064a33fd26da829c76861bcb2c76626d10c082/src/hyperfit/models.py",
+      "notes": "Из уравнения Div P=0, P=∂W/∂F изучаем материальную зависимость W(F). d=I̅₁−3, J=det F, S(a)=Σ λ̅ᵢᵃ−3. Показатели Огдена 1.3 и 5 фиксированы для всех графов по справочным значениям автора. J=1 во всех пробах.",
+      "terms": [
+        "d",
+        "d²",
+        "d³",
+        "S(1.3)",
+        "S(5)",
+        "I̅₂−3"
+      ]
+    },
+    "wave_forced": {
+      "topic": 8,
+      "author": "Владислав Мешков",
+      "title": "Волна с источником",
+      "formula": "uₜₜ = c₀² Δu + f",
+      "source": "https://github.com/VseMeshkov/WavePropagation/blob/b3a232ae339cb9d8ca98d08676c8a2de94e0b4d4/README.md",
+      "notes": "Общая постановка с источником в 3D. К среде подключён привод, его опорный сигнал f* равен приложенной силе f.",
+      "terms": [
+        "Δu",
+        "(G+G²/4) Δu",
+        "uₜ",
+        "u",
+        "∂ₓu",
+        "f*"
+      ]
+    },
+    "wave_homogeneous": {
+      "topic": 8,
+      "author": "Владислав Мешков",
+      "title": "Волна, однородная среда",
+      "formula": "uₜₜ = c₀² Δu",
+      "source": "https://github.com/VseMeshkov/WavePropagation/blob/b3a232ae339cb9d8ca98d08676c8a2de94e0b4d4/wave_data_loader.py",
+      "notes": "Однородный случай первого набора. Варьируем начальные моды. Привод отключён; регистрируем его опорный сигнал f* при нулевой приложенной силе.",
+      "terms": [
+        "Δu",
+        "(G+G²/4) Δu",
+        "uₜ",
+        "u",
+        "∂ₓu",
+        "f*"
+      ]
+    },
+    "wave_heterogeneous": {
+      "topic": 8,
+      "author": "Владислав Мешков",
+      "title": "Волна, неоднородная среда",
+      "formula": "uₜₜ = c₀²(1 + G/2)² Δu",
+      "source": "https://github.com/VseMeshkov/WavePropagation/blob/b3a232ae339cb9d8ca98d08676c8a2de94e0b4d4/wave_data_loader.py",
+      "notes": "G=exp(−|x−(½,½,½)|²/0.1) из второго набора автора. Базовый лапласиан и пространственная поправка имеют одинаковый коэффициент c₀². Привод f* отключён.",
+      "terms": [
+        "Δu",
+        "(G+G²/4) Δu",
+        "uₜ",
+        "u",
+        "∂ₓu",
+        "f*"
+      ]
+    },
+    "wave_ideal_free": {
+      "topic": 9,
+      "author": "Денис Рубцов",
+      "title": "Мембрана, без потерь, свободная",
+      "formula": "uₜₜ=c²Δu",
+      "source": "https://github.com/RubtsovDN/Membrane-and-temperature-dissipation/blob/e7fa6824a21cf22f8cb2759314b6c00e23deef24/src/lab.ipynb",
+      "notes": "Двумерный лапласиан. Базовые и диссипативные уравнения приведены в §1; в опытах Б и В источник выключен. В пробах возбуждение задаётся командой. В свободном режиме привод отключён и физический источник равен нулю. Наблюдаем локальную производную при разных амплитудах синусных мод.",
+      "terms": [
+        "Δu",
+        "uₜ",
+        "команда f",
+        "u",
+        "uₓ",
+        "uᵧ"
+      ]
+    },
+    "wave_ideal_driven": {
+      "topic": 9,
+      "author": "Денис Рубцов",
+      "title": "Мембрана, без потерь, источник",
+      "formula": "uₜₜ=c²Δu+f",
+      "source": "https://github.com/RubtsovDN/Membrane-and-temperature-dissipation/blob/e7fa6824a21cf22f8cb2759314b6c00e23deef24/src/lab.ipynb",
+      "notes": "Двумерный лапласиан. Базовые и диссипативные уравнения приведены в §1; в опытах Б и В источник выключен. В пробах возбуждение задаётся командой. В свободном режиме привод отключён и физический источник равен нулю. Наблюдаем локальную производную при разных амплитудах синусных мод.",
+      "terms": [
+        "Δu",
+        "uₜ",
+        "команда f",
+        "u",
+        "uₓ",
+        "uᵧ"
+      ]
+    },
+    "wave_loss_free": {
+      "topic": 9,
+      "author": "Денис Рубцов",
+      "title": "Мембрана, потери, свободная",
+      "formula": "uₜₜ=c²Δu−2γuₜ",
+      "source": "https://github.com/RubtsovDN/Membrane-and-temperature-dissipation/blob/e7fa6824a21cf22f8cb2759314b6c00e23deef24/src/lab.ipynb",
+      "notes": "Двумерный лапласиан. Базовые и диссипативные уравнения приведены в §1; в опытах Б и В источник выключен. В пробах возбуждение задаётся командой. В свободном режиме привод отключён и физический источник равен нулю. Наблюдаем локальную производную при разных амплитудах синусных мод.",
+      "terms": [
+        "Δu",
+        "uₜ",
+        "команда f",
+        "u",
+        "uₓ",
+        "uᵧ"
+      ]
+    },
+    "wave_loss_driven": {
+      "topic": 9,
+      "author": "Денис Рубцов",
+      "title": "Мембрана, потери, источник",
+      "formula": "uₜₜ=c²Δu−2γuₜ+f",
+      "source": "https://github.com/RubtsovDN/Membrane-and-temperature-dissipation/blob/e7fa6824a21cf22f8cb2759314b6c00e23deef24/src/lab.ipynb",
+      "notes": "Двумерный лапласиан. Базовые и диссипативные уравнения приведены в §1; в опытах Б и В источник выключен. В пробах возбуждение задаётся командой. В свободном режиме привод отключён и физический источник равен нулю. Наблюдаем локальную производную при разных амплитудах синусных мод.",
+      "terms": [
+        "Δu",
+        "uₜ",
+        "команда f",
+        "u",
+        "uₓ",
+        "uᵧ"
+      ]
+    },
+    "heat_ideal_free": {
+      "topic": 9,
+      "author": "Денис Рубцов",
+      "title": "Тепло, без потерь, свободная",
+      "formula": "θₜ=αΔθ",
+      "source": "https://github.com/RubtsovDN/Membrane-and-temperature-dissipation/blob/e7fa6824a21cf22f8cb2759314b6c00e23deef24/src/lab.ipynb",
+      "notes": "Двумерный лапласиан. Базовые и диссипативные уравнения приведены в §1; в опытах Б и В источник выключен. В пробах возбуждение задаётся командой. В свободном режиме привод отключён и физический источник равен нулю. Наблюдаем локальную производную при разных амплитудах синусных мод.",
+      "terms": [
+        "Δθ",
+        "θ",
+        "команда s",
+        "θ²",
+        "θₓ",
+        "θᵧ"
+      ]
+    },
+    "heat_ideal_driven": {
+      "topic": 9,
+      "author": "Денис Рубцов",
+      "title": "Тепло, без потерь, источник",
+      "formula": "θₜ=αΔθ+s",
+      "source": "https://github.com/RubtsovDN/Membrane-and-temperature-dissipation/blob/e7fa6824a21cf22f8cb2759314b6c00e23deef24/src/lab.ipynb",
+      "notes": "Двумерный лапласиан. Базовые и диссипативные уравнения приведены в §1; в опытах Б и В источник выключен. В пробах возбуждение задаётся командой. В свободном режиме привод отключён и физический источник равен нулю. Наблюдаем локальную производную при разных амплитудах синусных мод.",
+      "terms": [
+        "Δθ",
+        "θ",
+        "команда s",
+        "θ²",
+        "θₓ",
+        "θᵧ"
+      ]
+    },
+    "heat_loss_free": {
+      "topic": 9,
+      "author": "Денис Рубцов",
+      "title": "Тепло, потери, свободная",
+      "formula": "θₜ=αΔθ−βθ",
+      "source": "https://github.com/RubtsovDN/Membrane-and-temperature-dissipation/blob/e7fa6824a21cf22f8cb2759314b6c00e23deef24/src/lab.ipynb",
+      "notes": "Двумерный лапласиан. Базовые и диссипативные уравнения приведены в §1; в опытах Б и В источник выключен. В пробах возбуждение задаётся командой. В свободном режиме привод отключён и физический источник равен нулю. Наблюдаем локальную производную при разных амплитудах синусных мод.",
+      "terms": [
+        "Δθ",
+        "θ",
+        "команда s",
+        "θ²",
+        "θₓ",
+        "θᵧ"
+      ]
+    },
+    "heat_loss_driven": {
+      "topic": 9,
+      "author": "Денис Рубцов",
+      "title": "Тепло, потери, источник",
+      "formula": "θₜ=αΔθ−βθ+s",
+      "source": "https://github.com/RubtsovDN/Membrane-and-temperature-dissipation/blob/e7fa6824a21cf22f8cb2759314b6c00e23deef24/src/lab.ipynb",
+      "notes": "Двумерный лапласиан. Базовые и диссипативные уравнения приведены в §1; в опытах Б и В источник выключен. В пробах возбуждение задаётся командой. В свободном режиме привод отключён и физический источник равен нулю. Наблюдаем локальную производную при разных амплитудах синусных мод.",
+      "terms": [
+        "Δθ",
+        "θ",
+        "команда s",
+        "θ²",
+        "θₓ",
+        "θᵧ"
+      ]
+    },
+    "acoustic_pressure": {
+      "topic": 10,
+      "author": "Фёдор Соболевский",
+      "title": "Акустика, давление",
+      "formula": "pₜ=−K(uₓ+vᵧ)",
+      "source": "https://github.com/Chessmatus/navie-stocks-aero/blob/378f53ba643946c77a8ec62c28f0ce7b8c3bc0fe/lab03/vendor/lab1_sobolevsky.ipynb",
+      "notes": "Авторский ноутбук Фёдора сохранён в vendor/ работы Алтая. Поля двумерны; в исходном генераторе K=4 и ρ равна 3 или 1 000 003. Берём пробы внутри двух материалов. Граница лабиринта и численная траектория в этот опыт не входят.",
+      "terms": [
+        "K uₓ",
+        "K vᵧ",
+        "p",
+        "Δp",
+        "K(uᵧ+vₓ)"
+      ]
+    },
+    "acoustic_velocity": {
+      "topic": 10,
+      "author": "Фёдор Соболевский",
+      "title": "Акустика, скорость",
+      "formula": "(vⱼ)ₜ=−∂ⱼp/ρ, j=x,y",
+      "source": "https://github.com/Chessmatus/navie-stocks-aero/blob/378f53ba643946c77a8ec62c28f0ce7b8c3bc0fe/lab03/vendor/lab1_sobolevsky.ipynb",
+      "notes": "Авторский ноутбук Фёдора сохранён в vendor/ работы Алтая. Поля двумерны; в исходном генераторе K=4 и ρ равна 3 или 1 000 003. Берём пробы внутри двух материалов. Граница лабиринта и численная траектория в этот опыт не входят.",
+      "terms": [
+        "∂ⱼp/ρ",
+        "∂⊥p/ρ",
+        "vⱼ",
+        "Δvⱼ",
+        "∂ⱼp"
+      ]
+    },
+    "euler": {
+      "topic": 11,
+      "author": "Дмитрий Василенко",
+      "title": "Эйлер · масса",
+      "formula": "ρₜ = −div(ρu)",
+      "source": "https://github.com/Dimundel/euler-quadrants-lab/blob/d43463ac675954ae04ce90121a4490b292011445/src/euler_lab/solver.py#L65-L81",
+      "notes": "Трёхмерная дивергенция раскрыта в u·∇ρ и ρ div u. Внешняя проверка использует плоскую траекторию ЛР № 1.",
+      "terms": [
+        "u·∇ρ",
+        "ρ div u",
+        "Δρ",
+        "∂ₓp",
+        "∂ₓρ",
+        "div u",
+        "ρ",
+        "∂ₓuₓ"
+      ]
+    },
+    "euler_momentum": {
+      "topic": 11,
+      "author": "Дмитрий Василенко",
+      "title": "Эйлер · импульс",
+      "formula": "(ρuᵢ)ₜ = −div(ρuᵢu) − ∂ᵢp",
+      "source": "https://github.com/Dimundel/euler-quadrants-lab/blob/d43463ac675954ae04ce90121a4490b292011445/src/euler_lab/solver.py#L65-L81",
+      "notes": "На реализацию выбирается одна из трёх координат. Структура у всех компонент одинакова.",
+      "terms": [
+        "u·∇mᵢ",
+        "mᵢ div u",
+        "∂ᵢp",
+        "∂ᵢρ",
+        "uᵢ",
+        "p div u",
+        "ρ"
+      ]
+    },
+    "euler_energy": {
+      "topic": 11,
+      "author": "Дмитрий Василенко",
+      "title": "Эйлер · энергия",
+      "formula": "Eₜ = −div[(E+p)u]",
+      "source": "https://github.com/Dimundel/euler-quadrants-lab/blob/d43463ac675954ae04ce90121a4490b292011445/src/euler_lab/solver.py#L65-L81",
+      "notes": "Использован полный поток энергии идеального газа, γ=1.4. Производные энергии включают кинетическую часть.",
+      "terms": [
+        "u·∇E",
+        "E div u",
+        "u·∇p",
+        "p div u",
+        "∂ₓp",
+        "div u",
+        "ρ"
+      ]
+    }
+  },
+  "thresholds": {
+    "gnn": 0.44,
+    "ridge": 0.06
+  },
+  "families": {
+    "hydro": {
+      "gnn": {
+        "n": 10,
+        "counts": [
+          40,
+          0,
+          0
+        ],
+        "f1": 1.0,
+        "n_exact": 10,
+        "mean_error": 0.061556428820417064,
+        "mean_error_do": 0.06932479025258166
+      },
+      "ridge": {
+        "n": 10,
+        "counts": [
+          40,
+          0,
+          0
+        ],
+        "f1": 1.0,
+        "n_exact": 10,
+        "mean_error": 0.061556428820417064,
+        "mean_error_do": 0.06932479025258166
+      }
+    },
+    "aero": {
+      "gnn": {
+        "n": 10,
+        "counts": [
+          30,
+          0,
+          0
+        ],
+        "f1": 1.0,
+        "n_exact": 10,
+        "mean_error": 0.068852843249773,
+        "mean_error_do": 0.07081459909240177
+      },
+      "ridge": {
+        "n": 10,
+        "counts": [
+          30,
+          0,
+          0
+        ],
+        "f1": 1.0,
+        "n_exact": 10,
+        "mean_error": 0.068852843249773,
+        "mean_error_do": 0.07081459909240177
+      }
+    },
+    "tag_d": {
+      "gnn": {
+        "n": 10,
+        "counts": [
+          20,
+          0,
+          0
+        ],
+        "f1": 1.0,
+        "n_exact": 10,
+        "mean_error": 0.054993644891859504,
+        "mean_error_do": 0.07520773101908367
+      },
+      "ridge": {
+        "n": 10,
+        "counts": [
+          20,
+          0,
+          0
+        ],
+        "f1": 1.0,
+        "n_exact": 10,
+        "mean_error": 0.054993644891859504,
+        "mean_error_do": 0.07520773101908367
+      }
+    },
+    "tag_h": {
+      "gnn": {
+        "n": 10,
+        "counts": [
+          20,
+          0,
+          0
+        ],
+        "f1": 1.0,
+        "n_exact": 10,
+        "mean_error": 0.07182149357642229,
+        "mean_error_do": 0.07538278660920919
+      },
+      "ridge": {
+        "n": 10,
+        "counts": [
+          20,
+          0,
+          0
+        ],
+        "f1": 1.0,
+        "n_exact": 10,
+        "mean_error": 0.07182149357642229,
+        "mean_error_do": 0.07538278660920919
+      }
+    },
+    "tag_reader": {
+      "gnn": {
+        "n": 10,
+        "counts": [
+          48,
+          0,
+          2
+        ],
+        "f1": 0.9795918367346939,
+        "n_exact": 9,
+        "mean_error": 0.06421578310863868,
+        "mean_error_do": 0.06512685933445406
+      },
+      "ridge": {
+        "n": 10,
+        "counts": [
+          37,
+          0,
+          13
+        ],
+        "f1": 0.8505747126436781,
+        "n_exact": 0,
+        "mean_error": 0.08553895594620894,
+        "mean_error_do": 0.0754296453314134
+      }
+    },
+    "tag_current": {
+      "gnn": {
+        "n": 10,
+        "counts": [
+          31,
+          0,
+          19
+        ],
+        "f1": 0.7654320987654321,
+        "n_exact": 3,
+        "mean_error": 0.06683653452913287,
+        "mean_error_do": 0.08033776801387987
+      },
+      "ridge": {
+        "n": 10,
+        "counts": [
+          20,
+          0,
+          30
+        ],
+        "f1": 0.5714285714285714,
+        "n_exact": 0,
+        "mean_error": 0.07878777241881871,
+        "mean_error_do": 0.09473819159225355
+      }
+    },
+    "tag_capacitor": {
+      "gnn": {
+        "n": 10,
+        "counts": [
+          10,
+          0,
+          0
+        ],
+        "f1": 1.0,
+        "n_exact": 10,
+        "mean_error": 0.06053780973374109,
+        "mean_error_do": 0.4340427844895641
+      },
+      "ridge": {
+        "n": 10,
+        "counts": [
+          10,
+          0,
+          0
+        ],
+        "f1": 1.0,
+        "n_exact": 10,
+        "mean_error": 0.06053780973374109,
+        "mean_error_do": 0.4340427844895641
+      }
+    },
+    "sphere_mie": {
+      "gnn": {
+        "n": 10,
+        "counts": [
+          20,
+          0,
+          0
+        ],
+        "f1": 1.0,
+        "n_exact": 10,
+        "mean_error": 0.06252708172318291,
+        "mean_error_do": 0.07445741038854099
+      },
+      "ridge": {
+        "n": 10,
+        "counts": [
+          20,
+          0,
+          0
+        ],
+        "f1": 1.0,
+        "n_exact": 10,
+        "mean_error": 0.06252708172318291,
+        "mean_error_do": 0.07445741038854099
+      }
+    },
+    "sphere_rayleigh": {
+      "gnn": {
+        "n": 10,
+        "counts": [
+          10,
+          6,
+          0
+        ],
+        "f1": 0.7692307692307693,
+        "n_exact": 4,
+        "mean_error": 0.05450075728158414,
+        "mean_error_do": 0.053769017788859876
+      },
+      "ridge": {
+        "n": 10,
+        "counts": [
+          10,
+          6,
+          0
+        ],
+        "f1": 0.7692307692307693,
+        "n_exact": 4,
+        "mean_error": 0.05450075728158414,
+        "mean_error_do": 0.053769017788859876
+      }
+    },
+    "maxwell_e": {
+      "gnn": {
+        "n": 10,
+        "counts": [
+          10,
+          0,
+          0
+        ],
+        "f1": 1.0,
+        "n_exact": 10,
+        "mean_error": 0.05815132449785422,
+        "mean_error_do": 0.15667670347779658
+      },
+      "ridge": {
+        "n": 10,
+        "counts": [
+          10,
+          0,
+          0
+        ],
+        "f1": 1.0,
+        "n_exact": 10,
+        "mean_error": 0.05815132449785422,
+        "mean_error_do": 0.15667670347779658
+      }
+    },
+    "maxwell_h": {
+      "gnn": {
+        "n": 10,
+        "counts": [
+          10,
+          2,
+          0
+        ],
+        "f1": 0.9090909090909091,
+        "n_exact": 8,
+        "mean_error": 0.062243629181581585,
+        "mean_error_do": 0.24783004496044655
+      },
+      "ridge": {
+        "n": 10,
+        "counts": [
+          10,
+          0,
+          0
+        ],
+        "f1": 1.0,
+        "n_exact": 10,
+        "mean_error": 0.062275035004868105,
+        "mean_error_do": 0.24714226583687093
+      }
+    },
+    "spring": {
+      "gnn": {
+        "n": 10,
+        "counts": [
+          20,
+          0,
+          0
+        ],
+        "f1": 1.0,
+        "n_exact": 10,
+        "mean_error": 0.06013041222064956,
+        "mean_error_do": 0.09096751602678416
+      },
+      "ridge": {
+        "n": 10,
+        "counts": [
+          20,
+          6,
+          0
+        ],
+        "f1": 0.8695652173913043,
+        "n_exact": 7,
+        "mean_error": 0.06017427002770054,
+        "mean_error_do": 0.0911327016684315
+      }
+    },
+    "spring_free": {
+      "gnn": {
+        "n": 10,
+        "counts": [
+          10,
+          0,
+          0
+        ],
+        "f1": 1.0,
+        "n_exact": 10,
+        "mean_error": 0.06236676077066192,
+        "mean_error_do": 0.06180350851425272
+      },
+      "ridge": {
+        "n": 10,
+        "counts": [
+          10,
+          8,
+          0
+        ],
+        "f1": 0.7142857142857143,
+        "n_exact": 6,
+        "mean_error": 0.06254020666161401,
+        "mean_error_do": 0.06184535450268151
+      }
+    },
+    "pendulum": {
+      "gnn": {
+        "n": 10,
+        "counts": [
+          20,
+          0,
+          0
+        ],
+        "f1": 1.0,
+        "n_exact": 10,
+        "mean_error": 0.058013791911788216,
+        "mean_error_do": 0.12804989743796097
+      },
+      "ridge": {
+        "n": 10,
+        "counts": [
+          20,
+          10,
+          0
+        ],
+        "f1": 0.8,
+        "n_exact": 5,
+        "mean_error": 0.05813131792115037,
+        "mean_error_do": 0.12803765617528404
+      }
+    },
+    "spherical_pendulum": {
+      "gnn": {
+        "n": 10,
+        "counts": [
+          40,
+          0,
+          0
+        ],
+        "f1": 1.0,
+        "n_exact": 10,
+        "mean_error": 0.06893054051537388,
+        "mean_error_do": 0.05720878829599387
+      },
+      "ridge": {
+        "n": 10,
+        "counts": [
+          36,
+          0,
+          4
+        ],
+        "f1": 0.9473684210526315,
+        "n_exact": 6,
+        "mean_error": 0.07837721661298076,
+        "mean_error_do": 0.06923682043950405
+      }
+    },
+    "elastic_pendulum": {
+      "gnn": {
+        "n": 10,
+        "counts": [
+          35,
+          0,
+          5
+        ],
+        "f1": 0.9333333333333333,
+        "n_exact": 5,
+        "mean_error": 0.06392564219914094,
+        "mean_error_do": 0.06078718335461545
+      },
+      "ridge": {
+        "n": 10,
+        "counts": [
+          32,
+          0,
+          8
+        ],
+        "f1": 0.8888888888888888,
+        "n_exact": 2,
+        "mean_error": 0.06649696435342556,
+        "mean_error_do": 0.06237384359534209
+      }
+    },
+    "linear_elastic_pendulum": {
+      "gnn": {
+        "n": 10,
+        "counts": [
+          31,
+          0,
+          9
+        ],
+        "f1": 0.8732394366197183,
+        "n_exact": 1,
+        "mean_error": 0.05869287216266399,
+        "mean_error_do": 0.06282836653714992
+      },
+      "ridge": {
+        "n": 10,
+        "counts": [
+          30,
+          0,
+          10
+        ],
+        "f1": 0.8571428571428571,
+        "n_exact": 0,
+        "mean_error": 0.0594650541242455,
+        "mean_error_do": 0.06268388962443941
+      }
+    },
+    "wilberforce": {
+      "gnn": {
+        "n": 10,
+        "counts": [
+          50,
+          0,
+          0
+        ],
+        "f1": 1.0,
+        "n_exact": 10,
+        "mean_error": 0.06334214516542233,
+        "mean_error_do": 0.06917197514371799
+      },
+      "ridge": {
+        "n": 10,
+        "counts": [
+          49,
+          0,
+          1
+        ],
+        "f1": 0.98989898989899,
+        "n_exact": 9,
+        "mean_error": 0.06603552177551861,
+        "mean_error_do": 0.07396561364173491
+      }
+    },
+    "uncoupled_wilberforce": {
+      "gnn": {
+        "n": 10,
+        "counts": [
+          30,
+          0,
+          0
+        ],
+        "f1": 1.0,
+        "n_exact": 10,
+        "mean_error": 0.06635701937947895,
+        "mean_error_do": 0.07175460754756643
+      },
+      "ridge": {
+        "n": 10,
+        "counts": [
+          30,
+          0,
+          0
+        ],
+        "f1": 1.0,
+        "n_exact": 10,
+        "mean_error": 0.06635701937947895,
+        "mean_error_do": 0.07175460754756643
+      }
+    },
+    "rlc": {
+      "gnn": {
+        "n": 10,
+        "counts": [
+          30,
+          0,
+          0
+        ],
+        "f1": 1.0,
+        "n_exact": 10,
+        "mean_error": 0.06318563943160853,
+        "mean_error_do": 0.07048053128401259
+      },
+      "ridge": {
+        "n": 10,
+        "counts": [
+          30,
+          0,
+          0
+        ],
+        "f1": 1.0,
+        "n_exact": 10,
+        "mean_error": 0.06318563943160853,
+        "mean_error_do": 0.07048053128401259
+      }
+    },
+    "fractional_rlc": {
+      "gnn": {
+        "n": 10,
+        "counts": [
+          30,
+          0,
+          0
+        ],
+        "f1": 1.0,
+        "n_exact": 10,
+        "mean_error": 0.06189315803555555,
+        "mean_error_do": 0.07805572906960277
+      },
+      "ridge": {
+        "n": 10,
+        "counts": [
+          30,
+          0,
+          0
+        ],
+        "f1": 1.0,
+        "n_exact": 10,
+        "mean_error": 0.06189315803555555,
+        "mean_error_do": 0.07805572906960277
+      }
+    },
+    "yeoh1": {
+      "gnn": {
+        "n": 10,
+        "counts": [
+          10,
+          11,
+          0
+        ],
+        "f1": 0.6451612903225806,
+        "n_exact": 1,
+        "mean_error": 0.06297932731488581,
+        "mean_error_do": 0.15565599752462425
+      },
+      "ridge": {
+        "n": 10,
+        "counts": [
+          10,
+          23,
+          0
+        ],
+        "f1": 0.46511627906976744,
+        "n_exact": 1,
+        "mean_error": 0.0643042252185276,
+        "mean_error_do": 0.15888401341227473
+      }
+    },
+    "yeoh2": {
+      "gnn": {
+        "n": 10,
+        "counts": [
+          12,
+          5,
+          8
+        ],
+        "f1": 0.6486486486486487,
+        "n_exact": 2,
+        "mean_error": 0.13162864993912754,
+        "mean_error_do": 0.14811300700416194
+      },
+      "ridge": {
+        "n": 10,
+        "counts": [
+          18,
+          19,
+          2
+        ],
+        "f1": 0.631578947368421,
+        "n_exact": 0,
+        "mean_error": 0.06096888050436252,
+        "mean_error_do": 0.07448187954256963
+      }
+    },
+    "yeoh3": {
+      "gnn": {
+        "n": 10,
+        "counts": [
+          18,
+          5,
+          12
+        ],
+        "f1": 0.6792452830188679,
+        "n_exact": 0,
+        "mean_error": 0.11899427771001787,
+        "mean_error_do": 0.2200104578210187
+      },
+      "ridge": {
+        "n": 10,
+        "counts": [
+          21,
+          15,
+          9
+        ],
+        "f1": 0.6363636363636364,
+        "n_exact": 0,
+        "mean_error": 0.07395451516701265,
+        "mean_error_do": 0.0957988103234566
+      }
+    },
+    "yeoh1_volume": {
+      "gnn": {
+        "n": 10,
+        "counts": [
+          18,
+          8,
+          2
+        ],
+        "f1": 0.782608695652174,
+        "n_exact": 3,
+        "mean_error": 0.07387219102825157,
+        "mean_error_do": 0.18068422029109574
+      },
+      "ridge": {
+        "n": 10,
+        "counts": [
+          20,
+          21,
+          0
+        ],
+        "f1": 0.6557377049180327,
+        "n_exact": 1,
+        "mean_error": 0.05971375620205367,
+        "mean_error_do": 0.10186889142691698
+      }
+    },
+    "yeoh2_volume": {
+      "gnn": {
+        "n": 10,
+        "counts": [
+          22,
+          2,
+          8
+        ],
+        "f1": 0.8148148148148148,
+        "n_exact": 2,
+        "mean_error": 0.10423340874335396,
+        "mean_error_do": 0.1522102826840987
+      },
+      "ridge": {
+        "n": 10,
+        "counts": [
+          29,
+          18,
+          1
+        ],
+        "f1": 0.7532467532467533,
+        "n_exact": 0,
+        "mean_error": 0.061922802000685964,
+        "mean_error_do": 0.06812811973743711
+      }
+    },
+    "yeoh3_volume": {
+      "gnn": {
+        "n": 10,
+        "counts": [
+          29,
+          0,
+          11
+        ],
+        "f1": 0.8405797101449275,
+        "n_exact": 0,
+        "mean_error": 0.09340092515439721,
+        "mean_error_do": 0.12162329604076064
+      },
+      "ridge": {
+        "n": 10,
+        "counts": [
+          32,
+          9,
+          8
+        ],
+        "f1": 0.7901234567901234,
+        "n_exact": 0,
+        "mean_error": 0.07480218801383659,
+        "mean_error_do": 0.09537319293425557
+      }
+    },
+    "ogden2": {
+      "gnn": {
+        "n": 10,
+        "counts": [
+          13,
+          3,
+          7
+        ],
+        "f1": 0.7222222222222222,
+        "n_exact": 1,
+        "mean_error": 0.07974205070696257,
+        "mean_error_do": 0.35258480722244523
+      },
+      "ridge": {
+        "n": 10,
+        "counts": [
+          18,
+          19,
+          2
+        ],
+        "f1": 0.631578947368421,
+        "n_exact": 0,
+        "mean_error": 0.06708633424094554,
+        "mean_error_do": 0.12644216855494964
+      }
+    },
+    "wave_forced": {
+      "gnn": {
+        "n": 10,
+        "counts": [
+          20,
+          0,
+          0
+        ],
+        "f1": 1.0,
+        "n_exact": 10,
+        "mean_error": 0.055962191655296124,
+        "mean_error_do": 0.0712380776117568
+      },
+      "ridge": {
+        "n": 10,
+        "counts": [
+          20,
+          0,
+          0
+        ],
+        "f1": 1.0,
+        "n_exact": 10,
+        "mean_error": 0.055962191655296124,
+        "mean_error_do": 0.0712380776117568
+      }
+    },
+    "wave_homogeneous": {
+      "gnn": {
+        "n": 10,
+        "counts": [
+          10,
+          0,
+          0
+        ],
+        "f1": 1.0,
+        "n_exact": 10,
+        "mean_error": 0.06526403303308595,
+        "mean_error_do": 0.2559684717760703
+      },
+      "ridge": {
+        "n": 10,
+        "counts": [
+          10,
+          0,
+          0
+        ],
+        "f1": 1.0,
+        "n_exact": 10,
+        "mean_error": 0.06526403303308595,
+        "mean_error_do": 0.2559684717760703
+      }
+    },
+    "wave_heterogeneous": {
+      "gnn": {
+        "n": 10,
+        "counts": [
+          20,
+          0,
+          0
+        ],
+        "f1": 1.0,
+        "n_exact": 10,
+        "mean_error": 0.07324355367596531,
+        "mean_error_do": 0.08171791729267205
+      },
+      "ridge": {
+        "n": 10,
+        "counts": [
+          20,
+          0,
+          0
+        ],
+        "f1": 1.0,
+        "n_exact": 10,
+        "mean_error": 0.07324355367596531,
+        "mean_error_do": 0.08171791729267205
+      }
+    },
+    "wave_ideal_free": {
+      "gnn": {
+        "n": 10,
+        "counts": [
+          10,
+          0,
+          0
+        ],
+        "f1": 1.0,
+        "n_exact": 10,
+        "mean_error": 0.05745356621077603,
+        "mean_error_do": 0.24421542253968168
+      },
+      "ridge": {
+        "n": 10,
+        "counts": [
+          10,
+          0,
+          0
+        ],
+        "f1": 1.0,
+        "n_exact": 10,
+        "mean_error": 0.05745356621077603,
+        "mean_error_do": 0.24421542253968168
+      }
+    },
+    "wave_ideal_driven": {
+      "gnn": {
+        "n": 10,
+        "counts": [
+          20,
+          0,
+          0
+        ],
+        "f1": 1.0,
+        "n_exact": 10,
+        "mean_error": 0.06190223779263435,
+        "mean_error_do": 0.12274502127721638
+      },
+      "ridge": {
+        "n": 10,
+        "counts": [
+          20,
+          0,
+          0
+        ],
+        "f1": 1.0,
+        "n_exact": 10,
+        "mean_error": 0.06190223779263435,
+        "mean_error_do": 0.12274502127721638
+      }
+    },
+    "wave_loss_free": {
+      "gnn": {
+        "n": 10,
+        "counts": [
+          20,
+          0,
+          0
+        ],
+        "f1": 1.0,
+        "n_exact": 10,
+        "mean_error": 0.06333132332363182,
+        "mean_error_do": 0.13777409108957958
+      },
+      "ridge": {
+        "n": 10,
+        "counts": [
+          20,
+          0,
+          0
+        ],
+        "f1": 1.0,
+        "n_exact": 10,
+        "mean_error": 0.06333132332363182,
+        "mean_error_do": 0.13777409108957958
+      }
+    },
+    "wave_loss_driven": {
+      "gnn": {
+        "n": 10,
+        "counts": [
+          30,
+          0,
+          0
+        ],
+        "f1": 1.0,
+        "n_exact": 10,
+        "mean_error": 0.06306194018690561,
+        "mean_error_do": 0.09025427016428865
+      },
+      "ridge": {
+        "n": 10,
+        "counts": [
+          30,
+          0,
+          0
+        ],
+        "f1": 1.0,
+        "n_exact": 10,
+        "mean_error": 0.06306194018690561,
+        "mean_error_do": 0.09025427016428865
+      }
+    },
+    "heat_ideal_free": {
+      "gnn": {
+        "n": 10,
+        "counts": [
+          10,
+          0,
+          0
+        ],
+        "f1": 1.0,
+        "n_exact": 10,
+        "mean_error": 0.06462796048635396,
+        "mean_error_do": 0.2553544157013208
+      },
+      "ridge": {
+        "n": 10,
+        "counts": [
+          10,
+          0,
+          0
+        ],
+        "f1": 1.0,
+        "n_exact": 10,
+        "mean_error": 0.06462796048635396,
+        "mean_error_do": 0.2553544157013208
+      }
+    },
+    "heat_ideal_driven": {
+      "gnn": {
+        "n": 10,
+        "counts": [
+          20,
+          0,
+          0
+        ],
+        "f1": 1.0,
+        "n_exact": 10,
+        "mean_error": 0.05878002122104566,
+        "mean_error_do": 0.07812937198258191
+      },
+      "ridge": {
+        "n": 10,
+        "counts": [
+          20,
+          0,
+          0
+        ],
+        "f1": 1.0,
+        "n_exact": 10,
+        "mean_error": 0.05878002122104566,
+        "mean_error_do": 0.07812937198258191
+      }
+    },
+    "heat_loss_free": {
+      "gnn": {
+        "n": 10,
+        "counts": [
+          20,
+          0,
+          0
+        ],
+        "f1": 1.0,
+        "n_exact": 10,
+        "mean_error": 0.061591466200732095,
+        "mean_error_do": 0.16021743758084533
+      },
+      "ridge": {
+        "n": 10,
+        "counts": [
+          20,
+          0,
+          0
+        ],
+        "f1": 1.0,
+        "n_exact": 10,
+        "mean_error": 0.061591466200732095,
+        "mean_error_do": 0.16021743758084533
+      }
+    },
+    "heat_loss_driven": {
+      "gnn": {
+        "n": 10,
+        "counts": [
+          29,
+          0,
+          1
+        ],
+        "f1": 0.9830508474576272,
+        "n_exact": 9,
+        "mean_error": 0.06220070081077864,
+        "mean_error_do": 0.06427077089060992
+      },
+      "ridge": {
+        "n": 10,
+        "counts": [
+          30,
+          0,
+          0
+        ],
+        "f1": 1.0,
+        "n_exact": 10,
+        "mean_error": 0.0612156969423814,
+        "mean_error_do": 0.06240290890477031
+      }
+    },
+    "acoustic_pressure": {
+      "gnn": {
+        "n": 10,
+        "counts": [
+          20,
+          0,
+          0
+        ],
+        "f1": 1.0,
+        "n_exact": 10,
+        "mean_error": 0.0603938210158174,
+        "mean_error_do": 0.07243724727263615
+      },
+      "ridge": {
+        "n": 10,
+        "counts": [
+          20,
+          0,
+          0
+        ],
+        "f1": 1.0,
+        "n_exact": 10,
+        "mean_error": 0.0603938210158174,
+        "mean_error_do": 0.07243724727263615
+      }
+    },
+    "acoustic_velocity": {
+      "gnn": {
+        "n": 10,
+        "counts": [
+          10,
+          0,
+          0
+        ],
+        "f1": 1.0,
+        "n_exact": 10,
+        "mean_error": 0.06035316849321355,
+        "mean_error_do": 0.34039522438745334
+      },
+      "ridge": {
+        "n": 10,
+        "counts": [
+          10,
+          0,
+          0
+        ],
+        "f1": 1.0,
+        "n_exact": 10,
+        "mean_error": 0.06035316849321355,
+        "mean_error_do": 0.34039522438745334
+      }
+    },
+    "euler": {
+      "gnn": {
+        "n": 10,
+        "counts": [
+          20,
+          0,
+          0
+        ],
+        "f1": 1.0,
+        "n_exact": 10,
+        "mean_error": 0.07093882098946155,
+        "mean_error_do": 0.0723625575286759
+      },
+      "ridge": {
+        "n": 10,
+        "counts": [
+          20,
+          0,
+          0
+        ],
+        "f1": 1.0,
+        "n_exact": 10,
+        "mean_error": 0.07093882098946155,
+        "mean_error_do": 0.0723625575286759
+      }
+    },
+    "euler_momentum": {
+      "gnn": {
+        "n": 10,
+        "counts": [
+          30,
+          0,
+          0
+        ],
+        "f1": 1.0,
+        "n_exact": 10,
+        "mean_error": 0.06111753144608807,
+        "mean_error_do": 0.06287044613180534
+      },
+      "ridge": {
+        "n": 10,
+        "counts": [
+          30,
+          0,
+          0
+        ],
+        "f1": 1.0,
+        "n_exact": 10,
+        "mean_error": 0.06111753144608807,
+        "mean_error_do": 0.06287044613180534
+      }
+    },
+    "euler_energy": {
+      "gnn": {
+        "n": 10,
+        "counts": [
+          38,
+          0,
+          2
+        ],
+        "f1": 0.9743589743589743,
+        "n_exact": 8,
+        "mean_error": 0.06097545347424975,
+        "mean_error_do": 0.07974944794252531
+      },
+      "ridge": {
+        "n": 10,
+        "counts": [
+          39,
+          0,
+          1
+        ],
+        "f1": 0.9873417721518988,
+        "n_exact": 9,
+        "mean_error": 0.06046505001090917,
+        "mean_error_do": 0.08138866626103478
+      }
+    }
+  },
+  "topics": {
+    "1": {
+      "gnn": {
+        "n": 10,
+        "counts": [
+          40,
+          0,
+          0
+        ],
+        "f1": 1.0,
+        "n_exact": 10,
+        "mean_error": 0.061556428820417064,
+        "mean_error_do": 0.06932479025258166
+      },
+      "ridge": {
+        "n": 10,
+        "counts": [
+          40,
+          0,
+          0
+        ],
+        "f1": 1.0,
+        "n_exact": 10,
+        "mean_error": 0.061556428820417064,
+        "mean_error_do": 0.06932479025258166
+      }
+    },
+    "2": {
+      "gnn": {
+        "n": 10,
+        "counts": [
+          30,
+          0,
+          0
+        ],
+        "f1": 1.0,
+        "n_exact": 10,
+        "mean_error": 0.068852843249773,
+        "mean_error_do": 0.07081459909240177
+      },
+      "ridge": {
+        "n": 10,
+        "counts": [
+          30,
+          0,
+          0
+        ],
+        "f1": 1.0,
+        "n_exact": 10,
+        "mean_error": 0.068852843249773,
+        "mean_error_do": 0.07081459909240177
+      }
+    },
+    "3": {
+      "gnn": {
+        "n": 70,
+        "counts": [
+          159,
+          6,
+          21
+        ],
+        "f1": 0.9217391304347826,
+        "n_exact": 56,
+        "mean_error": 0.06220472926350877,
+        "mean_error_do": 0.12261776537765597
+      },
+      "ridge": {
+        "n": 70,
+        "counts": [
+          137,
+          6,
+          43
+        ],
+        "f1": 0.848297213622291,
+        "n_exact": 44,
+        "mean_error": 0.06695821651025964,
+        "mean_error_do": 0.12614679531698927
+      }
+    },
+    "4": {
+      "gnn": {
+        "n": 20,
+        "counts": [
+          20,
+          2,
+          0
+        ],
+        "f1": 0.9523809523809523,
+        "n_exact": 18,
+        "mean_error": 0.0601974768397179,
+        "mean_error_do": 0.20225337421912154
+      },
+      "ridge": {
+        "n": 20,
+        "counts": [
+          20,
+          0,
+          0
+        ],
+        "f1": 1.0,
+        "n_exact": 20,
+        "mean_error": 0.060213179751361166,
+        "mean_error_do": 0.20190948465733377
+      }
+    },
+    "5": {
+      "gnn": {
+        "n": 80,
+        "counts": [
+          236,
+          0,
+          14
+        ],
+        "f1": 0.9711934156378601,
+        "n_exact": 66,
+        "mean_error": 0.06271989804064747,
+        "mean_error_do": 0.0753214803572552
+      },
+      "ridge": {
+        "n": 80,
+        "counts": [
+          227,
+          24,
+          23
+        ],
+        "f1": 0.906187624750499,
+        "n_exact": 45,
+        "mean_error": 0.06469719635701428,
+        "mean_error_do": 0.07762881089937299
+      }
+    },
+    "6": {
+      "gnn": {
+        "n": 20,
+        "counts": [
+          60,
+          0,
+          0
+        ],
+        "f1": 1.0,
+        "n_exact": 20,
+        "mean_error": 0.06253939873358204,
+        "mean_error_do": 0.0742681301768077
+      },
+      "ridge": {
+        "n": 20,
+        "counts": [
+          60,
+          0,
+          0
+        ],
+        "f1": 1.0,
+        "n_exact": 20,
+        "mean_error": 0.06253939873358204,
+        "mean_error_do": 0.0742681301768077
+      }
+    },
+    "7": {
+      "gnn": {
+        "n": 70,
+        "counts": [
+          122,
+          34,
+          48
+        ],
+        "f1": 0.7484662576687117,
+        "n_exact": 9,
+        "mean_error": 0.09497869008528521,
+        "mean_error_do": 0.1901260097983151
+      },
+      "ridge": {
+        "n": 70,
+        "counts": [
+          148,
+          124,
+          22
+        ],
+        "f1": 0.669683257918552,
+        "n_exact": 2,
+        "mean_error": 0.06610752876391779,
+        "mean_error_do": 0.1029967251331229
+      }
+    },
+    "8": {
+      "gnn": {
+        "n": 30,
+        "counts": [
+          50,
+          0,
+          0
+        ],
+        "f1": 1.0,
+        "n_exact": 30,
+        "mean_error": 0.06482325945478247,
+        "mean_error_do": 0.13630815556016634
+      },
+      "ridge": {
+        "n": 30,
+        "counts": [
+          50,
+          0,
+          0
+        ],
+        "f1": 1.0,
+        "n_exact": 30,
+        "mean_error": 0.06482325945478247,
+        "mean_error_do": 0.13630815556016634
+      }
+    },
+    "9": {
+      "gnn": {
+        "n": 80,
+        "counts": [
+          159,
+          0,
+          1
+        ],
+        "f1": 0.9968652037617555,
+        "n_exact": 79,
+        "mean_error": 0.06161865202910727,
+        "mean_error_do": 0.14412010015326554
+      },
+      "ridge": {
+        "n": 80,
+        "counts": [
+          160,
+          0,
+          0
+        ],
+        "f1": 1.0,
+        "n_exact": 80,
+        "mean_error": 0.06149552654555761,
+        "mean_error_do": 0.14388661740503558
+      }
+    },
+    "10": {
+      "gnn": {
+        "n": 20,
+        "counts": [
+          30,
+          0,
+          0
+        ],
+        "f1": 1.0,
+        "n_exact": 20,
+        "mean_error": 0.060373494754515464,
+        "mean_error_do": 0.20641623583004476
+      },
+      "ridge": {
+        "n": 20,
+        "counts": [
+          30,
+          0,
+          0
+        ],
+        "f1": 1.0,
+        "n_exact": 20,
+        "mean_error": 0.060373494754515464,
+        "mean_error_do": 0.20641623583004476
+      }
+    },
+    "11": {
+      "gnn": {
+        "n": 30,
+        "counts": [
+          88,
+          0,
+          2
+        ],
+        "f1": 0.9887640449438202,
+        "n_exact": 28,
+        "mean_error": 0.06434393530326646,
+        "mean_error_do": 0.07166081720100219
+      },
+      "ridge": {
+        "n": 30,
+        "counts": [
+          89,
+          0,
+          1
+        ],
+        "f1": 0.994413407821229,
+        "n_exact": 29,
+        "mean_error": 0.06417380081548625,
+        "mean_error_do": 0.07220722330717201
+      }
+    }
+  },
+  "overall": {
+    "gnn": {
+      "n": 440,
+      "counts": [
+        994,
+        42,
+        86
+      ],
+      "f1": 0.9395085066162571,
+      "n_exact": 346,
+      "mean_error": 0.06770736211362645,
+      "mean_error_do": 0.12896956496355455
+    },
+    "ridge": {
+      "n": 440,
+      "counts": [
+        991,
+        154,
+        89
+      ],
+      "f1": 0.8907865168539326,
+      "n_exact": 310,
+      "mean_error": 0.0641966954431757,
+      "mean_error_do": 0.11606821129230512
+    }
+  },
+  "transfer": {
+    "families": [
+      "euler",
+      "euler_momentum",
+      "euler_energy"
+    ],
+    "thresholds": {
+      "gnn": 0.37,
+      "ridge": 0.08
+    },
+    "gnn": {
+      "n": 30,
+      "counts": [
+        87,
+        0,
+        3
+      ],
+      "f1": 0.9830508474576272,
+      "n_exact": 27,
+      "mean_error": 0.06474284279321661,
+      "mean_error_do": 0.07197120678273021
+    },
+    "ridge": {
+      "n": 30,
+      "counts": [
+        85,
+        0,
+        5
+      ],
+      "f1": 0.9714285714285714,
+      "n_exact": 25,
+      "mean_error": 0.0671046592778401,
+      "mean_error_do": 0.07566331019302953
+    }
+  },
+  "example": {
+    "family": "euler",
+    "terms": [
+      "u·∇ρ",
+      "ρ div u",
+      "Δρ",
+      "∂ₓp",
+      "∂ₓρ",
+      "div u",
+      "ρ",
+      "∂ₓuₓ"
+    ],
+    "seed": 4202005,
+    "truth": [
+      true,
+      true,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "true_weights": [
+      -1.0,
+      -1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "intervention": 1,
+    "stages": [
+      {
+        "n": 24,
+        "scores": [
+          0.9994443988393813,
+          0.9996043280990465,
+          0.20451826780354163,
+          0.26135344527508386,
+          0.010606264369243038,
+          0.010629474858746595,
+          0.024654154820534468,
+          0.007009121922145742
+        ],
+        "mask": [
+          true,
+          true,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "weights": [
+          -1.0138556348187717,
+          -1.0199445747482958,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "n": 48,
+        "scores": [
+          0.999651141817337,
+          0.9996546757826402,
+          0.07627622915892497,
+          0.1564068754180264,
+          0.014510871333078117,
+          0.008552383440369814,
+          0.04650533423790507,
+          0.010242829546868809
+        ],
+        "mask": [
+          true,
+          true,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "weights": [
+          -1.008220564615285,
+          -1.0150339920427636,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "n": 96,
+        "scores": [
+          0.9993256869281232,
+          0.9996197078066723,
+          0.1276031235919375,
+          0.05406550944666319,
+          0.03434522162300421,
+          0.006781999604000138,
+          0.025798994092286243,
+          0.015154233229064057
+        ],
+        "mask": [
+          true,
+          true,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "weights": [
+          -1.0172175300081239,
+          -1.0035403778537284,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    ],
+    "y": [
+      -0.9138101572790761,
+      0.5666178432444808,
+      1.1603527321280747,
+      -2.6615258432600006,
+      -1.0517451447391226,
+      -1.045589557531505,
+      1.4867961118576418,
+      1.7284678717185902,
+      2.3702049367044427,
+      -0.4241307646355907,
+      -0.20866009006971237,
+      0.7927892543262981,
+      0.46099960135008067,
+      0.42705179610858407,
+      1.0388328372280362,
+      -2.2623995147753657,
+      1.9733595292930002,
+      -2.08966884618624,
+      -0.6976667686016615,
+      -2.0645428956906495,
+      1.1015860948534806,
+      -0.709604166518973,
+      -1.3451664857200436,
+      -0.14248070380800598,
+      0.6057496043663072,
+      -0.46667580296873407,
+      -0.4589658628930665,
+      -1.447947435440905,
+      0.8717424029896739,
+      0.652893633551516,
+      1.9547756909770155,
+      0.4480421422765023
+    ],
+    "y_hat": [
+      -0.8590069641282096,
+      0.6863023331963625,
+      0.9607317673996749,
+      -2.436404066514926,
+      -1.0290433868605846,
+      -0.8245566719363688,
+      1.4606936419019647,
+      1.7319917978182373,
+      2.4034288219651705,
+      -0.32044129238800534,
+      -0.30544194509028016,
+      0.8664774954708216,
+      0.41709463355211085,
+      0.4680514659017829,
+      1.1119042419102927,
+      -2.3071294107506097,
+      2.047568999812518,
+      -1.9800446432169425,
+      -0.8532680685062296,
+      -1.9188263207711111,
+      1.0259945106452966,
+      -0.6523973766086395,
+      -1.344192174349164,
+      -0.19593984051875113,
+      0.6874750102670267,
+      -0.45707887737302644,
+      -0.26317004956923995,
+      -1.4545122203178427,
+      0.8559046131177994,
+      0.6789532277039769,
+      2.0274035078807233,
+      0.6022421380406928
+    ],
+    "y_do": [
+      0.5750909003361617,
+      -0.3734797251975874,
+      0.22675969866172963,
+      -0.1655370934456894,
+      -1.2872021155266726,
+      -0.6283867107405122,
+      1.3938232214013988,
+      0.45577166050796236,
+      0.31839068864475284,
+      -0.1874853878798995,
+      0.06551748579755641,
+      -0.259145405124525,
+      0.01229104585634385,
+      -0.05503243359796365,
+      1.093323895810804,
+      0.16676107045780592,
+      0.07572063637898943,
+      1.8851658649199883,
+      -0.2607389557388965,
+      -0.8534834226190482,
+      0.00975440664480047,
+      -0.79892071661696,
+      -0.27198536828692627,
+      0.020764645144817503,
+      -0.13528462001031538,
+      -0.15147823590343096,
+      0.06711061104843122,
+      0.45291489445765765,
+      -0.2896297730476486,
+      -0.29882308550474523,
+      0.18867419839197436,
+      -1.103149616252283
+    ],
+    "y_hat_do": [
+      0.5587177301373139,
+      -0.4722174718217522,
+      0.3212810196799805,
+      -0.10847431262878472,
+      -1.2684546015023404,
+      -0.7613323308605039,
+      1.5338832373082023,
+      0.3775436691570073,
+      0.3205716796792165,
+      -0.06574354135185219,
+      0.05819274315036389,
+      -0.29993695862484543,
+      -0.04521440478550279,
+      -0.012070207033497588,
+      1.1845455637704545,
+      0.2972762251074608,
+      0.0740694245440261,
+      1.9957071710321082,
+      -0.2317509610767622,
+      -0.9296545225087866,
+      -0.09880191469405342,
+      -0.7354880624599229,
+      -0.16636596261692205,
+      -0.03907572341049654,
+      -0.057638735772235654,
+      -0.18974512909299848,
+      -0.01828511112132494,
+      0.4970430074576488,
+      -0.13409482940338063,
+      -0.35492445324938177,
+      0.28829824732327997,
+      -0.9838209122555128
+    ]
+  },
+  "well": {
+    "terms": [
+      "u·∇ρ",
+      "ρ div u",
+      "Δρ",
+      "∂ₓp",
+      "∂ₓρ",
+      "div u",
+      "ρ",
+      "∂ₓuₓ"
+    ],
+    "reference": [
+      -1.0,
+      -1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "n_support": 7200,
+    "n_late": 3600,
+    "support_time": [
+      0.015,
+      0.03
+    ],
+    "late_time": 0.12,
+    "reference_error": 0.7943059653554524,
+    "flux_error": 0.5444731035783134,
+    "gnn": {
+      "scores": [
+        0.999333567451347,
+        0.9989757957033939,
+        0.1569049684910694,
+        0.4860458594302557,
+        0.013082918590135327,
+        0.9728574198985611,
+        0.3607979420646041,
+        0.020073186577105506
+      ],
+      "mask": [
+        true,
+        true,
+        false,
+        true,
+        false,
+        true,
+        false,
+        false
+      ],
+      "weights": [
+        -0.9624731183520028,
+        -0.7200654903047722,
+        0.0,
+        -0.0850152639388059,
+        0.0,
+        -0.13919563657044587,
+        0.0,
+        0.0
+      ],
+      "error": 0.7219757361749454
+    },
+    "ridge": {
+      "scores": [
+        0.3673492817833552,
+        0.37821979220742663,
+        0.01798646771657299,
+        0.04972466531132536,
+        0.0029954390511130933,
+        0.11418882893315738,
+        0.02666480025895643,
+        0.010237629328032842
+      ],
+      "mask": [
+        true,
+        true,
+        false,
+        false,
+        false,
+        true,
+        false,
+        false
+      ],
+      "weights": [
+        -0.9683142883099869,
+        -0.7378362269801408,
+        0.0,
+        0.0,
+        0.0,
+        -0.1546804969679914,
+        0.0,
+        0.0
+      ],
+      "error": 0.7419971455262038
+    }
+  }
+}

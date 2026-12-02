@@ -1,0 +1,184 @@
+% Сборка из results/lab4/: latexmk -xelatex lab4_slides.tex
+% Рисунки создаёт scripts/run_lab4.py вместе с metrics.json.
+\documentclass[aspectratio=169,11pt]{beamer}
+\usepackage{fontspec}
+\setsansfont{DejaVu Sans}
+\usepackage{polyglossia}
+\setdefaultlanguage{russian}
+\usepackage{booktabs,mathtools,tikz}
+\usetikzlibrary{positioning,arrows.meta}
+\graphicspath{{./}{results/lab4/}}
+\definecolor{ink}{HTML}{15334A}
+\definecolor{secondary}{HTML}{465E6C}
+\definecolor{deepblue}{HTML}{206184}
+\definecolor{mist}{HTML}{EAF2F6}
+\setbeamertemplate{navigation symbols}{}
+\setbeamercolor{normal text}{fg=ink,bg=white}
+\setbeamercolor{frametitle}{fg=ink}
+\setbeamerfont{frametitle}{size=\Large,series=\bfseries}
+\setbeamersize{text margin left=8mm,text margin right=8mm}
+\setbeamertemplate{frametitle}{\vspace{4.5mm}\usebeamerfont{frametitle}\insertframetitle\par}
+\setbeamertemplate{footline}{\hfill{\scriptsize\color{secondary}\insertframenumber}\hspace{8mm}\vspace{3mm}}
+\setbeamercolor{structure}{fg=deepblue}
+\newcommand{\key}[1]{{\color{deepblue}\bfseries #1}}
+\newcommand{\noteText}[1]{{\small\color{secondary}#1}}
+\title{Прогноз структуры физического уравнения}
+\author{Дмитрий Андреевич Василенко}
+\date{}
+
+
+\begin{document}
+
+\begin{frame}
+  \vspace*{1mm}
+  \noteText{Лабораторная работа 4 \quad / \quad Вариант 7}
+  \vspace{5mm}
+
+  {\huge\bfseries Как предсказать структуру\\[1mm] физического уравнения?\par}
+  \vspace{3mm}
+  {\large Графовая нейросеть выбирает слагаемые по наблюдениям\par}
+  \vspace{5mm}
+  \begin{tikzpicture}[every node/.style={inner sep=5pt,font=\small},>=Latex]
+    \node[draw=deepblue,rounded corners] (a) {Пары наблюдений};
+    \node[fill=mist,rounded corners,right=8mm of a] (b) {Графовая сеть};
+    \node[draw=deepblue,rounded corners,right=8mm of b] (c) {Граф уравнения};
+    \draw[->,deepblue] (a)--(b); \draw[->,deepblue] (b)--(c);
+  \end{tikzpicture}
+  \vfill
+  \noteText{Дмитрий Андреевич Василенко}
+\end{frame}
+
+\begin{frame}{Уравнения из первых работ группы}
+  \noindent{\small В 11 работах выделены 44 постановки. Вариант уравнения или отдельный выход системы образует одну постановку.}\par\vspace{3mm}
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{.49\textwidth}
+    {\footnotesize\setlength{\tabcolsep}{2pt}\begin{tabular}{@{}ll@{}}
+\href{https://github.com/papayiv/NavieStocks_project/blob/66eb7bc73cd802a3249c058ad69fc59a95fbd807/navier_stokes_tree.py}{\textcolor{deepblue}{\textbf{1. И. Папай}}} & Навье–Стокс, 2D \\[2.2pt]
+\href{https://github.com/Chessmatus/navie-stocks-aero/blob/378f53ba643946c77a8ec62c28f0ce7b8c3bc0fe/README.md}{\textcolor{deepblue}{\textbf{2. А. Эйнуллаев}}} & Навье–Стокс, 3D \\[2.2pt]
+\href{https://github.com/KasiukVadim/iad_fall_2026/blob/397cf7c6f67bd3d1f057b16c5487684f5bf31617/src/emlab/maxwell.py}{\textcolor{deepblue}{\textbf{3. KasiukVadim}}} & Рассеяние, метка \\[2.2pt]
+\href{https://github.com/gkarpeev/maxwell/blob/b88901cc688be82a7de1716ef428026a33e4c7db/README.md}{\textcolor{deepblue}{\textbf{4. Г. Карпеев}}} & Поле Максвелла \\[2.2pt]
+\href{https://github.com/VseMeshkov/func-dataanalysys_interventions_lab2/blob/eb3f8662da6c41dc1d99d3631adb71d03baae830/oscillators.py}{\textcolor{deepblue}{\textbf{5. И. Степанов*}}} & Маятники \\[2.2pt]
+\href{https://github.com/minashkinvladislav/RLC.lab/blob/662dc58f8c86b44a7101105006da92dee021d41c/README.md}{\textcolor{deepblue}{\textbf{6. В. Минашкин}}} & RLC-цепь \\[2.2pt]
+    \end{tabular}}
+    \end{column}
+    \begin{column}{.49\textwidth}
+    {\footnotesize\setlength{\tabcolsep}{2pt}\begin{tabular}{@{}ll@{}}
+\href{https://github.com/mikhmed-nabiev/stress-tensors-and-elasticity-equations-lab/blob/88064a33fd26da829c76861bcb2c76626d10c082/src/hyperfit/models.py}{\textcolor{deepblue}{\textbf{7. М. Набиев}}} & Гиперупругость \\[2.2pt]
+\href{https://github.com/VseMeshkov/WavePropagation/blob/b3a232ae339cb9d8ca98d08676c8a2de94e0b4d4/README.md}{\textcolor{deepblue}{\textbf{8. В. Мешков}}} & Волновое поле \\[2.2pt]
+\href{https://github.com/RubtsovDN/Membrane-and-temperature-dissipation/blob/e7fa6824a21cf22f8cb2759314b6c00e23deef24/src/lab.ipynb}{\textcolor{deepblue}{\textbf{9. Д. Рубцов}}} & Мембрана и тепло \\[2.2pt]
+\href{https://github.com/Chessmatus/navie-stocks-aero/blob/378f53ba643946c77a8ec62c28f0ce7b8c3bc0fe/lab03/vendor/lab1_sobolevsky.ipynb}{\textcolor{deepblue}{\textbf{10. Ф. Соболевский*}}} & Акустика \\[2.2pt]
+\href{https://github.com/Dimundel/euler-quadrants-lab/blob/d43463ac675954ae04ce90121a4490b292011445/src/euler_lab/solver.py}{\textcolor{deepblue}{\textbf{11. Д. Василенко}}} & Газовая динамика \\[2.2pt]
+    \end{tabular}}
+    \end{column}
+  \end{columns}
+  \vfill
+  \noteText{Синие имена ведут к зафиксированным версиям источников. * Для тем 5 и 10 использованы доступные копии работы в репозиториях однокурсников.}
+\end{frame}
+
+\begin{frame}{Что именно восстанавливаем}
+   \begin{columns}[T,onlytextwidth]
+    \begin{column}{.48\textwidth}
+    \key{Поле Максвелла}\par\vspace{1mm}
+    В среде без потерь электрическое и магнитное поля образуют два выхода
+    \[
+      \partial_t\mathbf e=\frac{c}{\varepsilon_r}\nabla\!\times\!\mathbf h,\quad
+      \partial_t\mathbf h=-c\nabla\!\times\!\mathbf e .
+    \]
+    Для каждого выхода сеть выбирает нужный оператор ротора среди кандидатов.
+    \end{column}
+    \begin{column}{.47\textwidth}
+    \key{Волна в неоднородной среде}\par\vspace{1mm}
+    В одной из задач скорость зависит от положения
+    \[
+        u_{tt}=c_0^2(1+G/2)^2\,\Delta u.
+    \]
+    Гауссов профиль $G$ даёт два слагаемых $\Delta u$ и $(G+G^2/4)\Delta u$, оба с весом $c_0^2$. В однородной среде поправка отсутствует.
+    \end{column}
+   \end{columns}
+   \vfill
+   \noteText{Для каждой системы заданы измеряемые величины и возможные операторы. Ребро в целевом графе означает вклад оператора в выбранный отклик.}
+\end{frame}
+
+\begin{frame}{Как обучается графовая сеть}
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{.48\textwidth}
+      \key{Синтетический опыт}\par\vspace{1mm}
+      Генерируем 128 состояний по формулам работы. Затем в каждой паре отключаем один и тот же канал уравнения, пересчитываем отклик и добавляем независимый шум.
+      \par\vspace{2mm}
+      Для прогноза доступны 96 пар. Ещё 32 пары оставлены для проверки отклика.
+    \end{column}
+    \begin{column}{.47\textwidth}
+      \key{От операторов к графу}\par\vspace{1mm}
+      У каждого кандидата пять признаков. Один из них показывает, как вырастет ошибка после его удаления. Похожие столбцы обмениваются сообщениями.
+      \par\vspace{2mm}
+      Учитываем точность структуры, число рёбер и ошибку изменения отклика. Порог сети 0,44 выбран по валидации.
+    \end{column}
+  \end{columns}
+  \vfill
+  \noteText{880 обучающих, 264 валидационных и 440 тестовых реализаций. Для сравнения используем ridge-регрессию с собственным валидационным порогом.}
+\end{frame}
+
+\begin{frame}{Граф баланса массы по мере поступления данных}
+  \centering
+  \includegraphics[width=.98\linewidth,height=.61\textheight,keepaspectratio]{sequence.png}
+  \par\vspace{1.5mm}\raggedright
+  \noteText{Для уравнения $\partial_t\rho=-\mathbf u\!\cdot\!\nabla\rho-\rho\,\nabla\!\cdot\!\mathbf u$ сеть выбрала оба слагаемых по 24 парам. На 48 и 96 парах структура сохранилась. Отключался вклад $\rho\,\nabla\!\cdot\!\mathbf u$.}
+\end{frame}
+
+\begin{frame}{Аппроксимация в том же опыте}
+  \centering
+  \includegraphics[width=.99\linewidth,height=.64\textheight,keepaspectratio]{approximation.png}
+  \par\vspace{1.5mm}\raggedright
+  \noteText{После подгонки коэффициенты при $\mathbf u\!\cdot\!\nabla\rho$ и $\rho\,\nabla\!\cdot\!\mathbf u$ равны -1,017 и -1,004 при точных значениях $-1$. Ошибка на 32 новых точках равна 7,95\,\% до вмешательства и 13,36\,\% после.}
+\end{frame}
+
+\begin{frame}{Сравнение на 440 новых реализациях}
+  \begin{center}
+  \small
+  \begin{tabular}{@{}lrrrrr@{}}
+    \toprule
+    & & \multicolumn{1}{c}{Точных} & \multicolumn{1}{c}{Лишних} & \multicolumn{2}{c}{Ошибка отклика, \%} \\
+    \cmidrule(l){5-6}
+    Метод & F1 рёбер & графов & рёбер & до & после \\
+    \midrule
+    Графовая сеть & 0,940 & 346 & 42 & 6,77 & 12,90 \\
+    Ridge с порогом & 0,891 & 310 & 154 & 6,42 & 11,61 \\
+    \bottomrule
+  \end{tabular}
+  \end{center}
+  \vspace{2mm}
+  \key{Структура и отклик.}\quad Сеть чаще находит точный граф. Регрессия точнее воспроизводит отклик в среднем по тестовым реализациям.
+  \par\vspace{3mm}
+  \noteText{При исключении всех трёх балансов Эйлера из обучения и валидации сеть точно восстановила 27 из 30 графов, регрессия~— 25 из 30.}
+\end{frame}
+
+\begin{frame}{Где структура восстанавливается хуже всего}
+  \centering
+  \includegraphics[width=.97\linewidth,height=.63\textheight,keepaspectratio]{scores.png}
+  \par\vspace{1.5mm}\raggedright
+  \noteText{В гиперупругости сеть правильно выбрала 9 графов из 70, регрессия~— 2. У близких по величине откликов могут различаться степени инварианта деформации и объёмный вклад.}
+\end{frame}
+
+\begin{frame}{Перенос на численную траекторию The Well}
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{.47\textwidth}
+      \key{Двумерный баланс массы}\par\vspace{1mm}
+      Внешний отклик $\partial_t\rho$ оцениваем по соседним кадрам. Учитываем оба направления потока. Эталон содержит два слагаемых.
+      \par\vspace{2mm}
+      Два ранних кадра задают граф и коэффициенты. Оценка на позднем кадре использует отдельное временное окно.
+    \end{column}
+    \begin{column}{.48\textwidth}
+      \key{Ошибка производной}\par\vspace{2mm}
+      {\footnotesize\begin{tabular}{@{}lr@{}}
+        Графовая сеть (4 ребра) & 72,20\,\%\\
+        Ridge (3 ребра) & 74,20\,\%\\
+        Физические коэффициенты & 79,43\,\%\\
+        Разность потоков массы & 54,45\,\%\\
+      \end{tabular}}\par\vspace{2mm}
+      Оба метода сохранили два физических слагаемых. На грубой сетке точнее всего оказалась разность самих потоков.
+    \end{column}
+  \end{columns}
+  \vfill
+  \noteText{В The Well доступны только наблюдения. При переносе меняются и способ оценки производных, и доступность вмешательств. \href{https://polymathic-ai.org/the_well/datasets/euler_multi_quadrants_openBC/}{\textcolor{deepblue}{Источник данных}}.}
+\end{frame}
+\end{document}
